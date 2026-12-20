@@ -1,6 +1,9 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 const buf = new Uint8Array(34);
+const CC = [];
+for (let i = 0; i < 26; i++)
+  for (let j = 0; j < 26; j++) CC.push(String.fromCharCode(65 + i, 65 + j));
 
 function run(data) {
   const out = [];
@@ -25,7 +28,7 @@ function run(data) {
       out.push("XX INVALID\n");
       continue;
     }
-    const cc = String.fromCharCode(a, b);
+    const cc = CC[(a - 65) * 26 + b - 65];
     if (n < 15 || n > 34 || buf[2] < 48 || buf[2] > 57 || buf[3] < 48 || buf[3] > 57) {
       out.push(cc + " INVALID\n");
       continue;
